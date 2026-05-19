@@ -63,8 +63,8 @@ echo "$API_PORT" > "$RUN_DIR/api.port"
 echo "Starting React frontend..."
 (
   cd "$ROOT/web"
-  VITE_PORT_TARIFF_API="http://127.0.0.1:$API_PORT" \
-    npm run dev -- --port "$WEB_PORT" >"$LOG_DIR/web.log" 2>&1
+  VITE_API_PROXY_TARGET="http://127.0.0.1:$API_PORT" \
+    npm run dev -- --port "$WEB_PORT" --host 0.0.0.0 >"$LOG_DIR/web.log" 2>&1
 ) &
 WEB_PID=$!
 echo "$WEB_PID" > "$RUN_DIR/web.pid"

@@ -966,6 +966,95 @@ input[type="number"] { -moz-appearance: textfield; }
 }
 .uncertainty-list li { margin-bottom: 3px; }
 
+.login-shell {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+  background:
+    radial-gradient(ellipse at top left, rgba(15, 118, 110, 0.08), transparent 55%),
+    radial-gradient(ellipse at bottom right, rgba(12, 14, 16, 0.06), transparent 55%),
+    var(--bg);
+}
+
+.login-card {
+  width: min(420px, 100%);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 32px 30px;
+  box-shadow: 0 8px 32px rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-card h1 {
+  font-size: 1.5rem;
+  font-weight: 650;
+  margin: 0;
+}
+
+.login-card .muted {
+  margin-top: -8px;
+  font-size: 0.86rem;
+}
+
+.login-card label {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  text-transform: uppercase;
+}
+
+.login-card label input {
+  text-transform: none;
+  letter-spacing: 0;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+
+.login-card .primary {
+  margin-top: 6px;
+  width: 100%;
+}
+
+.login-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line);
+}
+
+.login-brand strong {
+  display: block;
+  font-size: 0.95rem;
+  font-weight: 650;
+}
+
+.login-brand small {
+  display: block;
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin-top: 1px;
+}
+
+.login-error {
+  margin: 0;
+  padding: 8px 12px;
+  background: var(--bad-soft);
+  color: var(--bad);
+  border-radius: 8px;
+  font-size: 0.84rem;
+  font-weight: 600;
+}
+
 .proof-pin {
   margin-top: 16px;
   padding: 12px 14px;

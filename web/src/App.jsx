@@ -2,7 +2,11 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import './styles.css';
 
-const API = import.meta.env.VITE_PORT_TARIFF_API || 'http://127.0.0.1:8787';
+const API = import.meta.env.VITE_PORT_TARIFF_API || '';
+
+const AUTH_USERNAME = 'Admin';
+const AUTH_PASSWORD = 'AdminPort123';
+const AUTH_STORAGE_KEY = 'port_tariff_authed';
 
 const VESSEL_TYPES = [
   ['oil_product_tanker',          'Oil / Product tanker'],
@@ -1169,7 +1173,7 @@ function SettingsDrawer({ open, models, onClose, onSaved, onEvent }) {
   );
 }
 
-function Topbar({ health, onSettings }) {
+function Topbar({ health, onSettings, onLogout }) {
   const ok = health?.ok;
   return (
     <header className="topbar">
@@ -1194,12 +1198,17 @@ function Topbar({ health, onSettings }) {
           </svg>
           <span>Settings</span>
         </button>
+        {onLogout && (
+          <button className="icon-btn" onClick={onLogout} aria-label="Sign out">
+            <span>Sign out</span>
+          </button>
+        )}
       </div>
     </header>
   );
 }
 
-function App() {
+function App({ onLogout }) {
   const [health, setHealth] = useState(null);
   const [rules, setRules] = useState(null);
   const [activeRulePack, setActiveRulePack] = useState(null);
@@ -1427,7 +1436,7 @@ function App() {
 
   return (
     <>
-      <Topbar health={health} onSettings={() => setSettingsOpen(true)} />
+      <Topbar health={health} onSettings={() => setSettingsOpen(true)} onLogout={onLogout} />
 
       <main className="shell">
         <Pipeline
@@ -1480,8 +1489,62 @@ function App() {
   );
 }
 
+function LoginPage({ onAuthenticated }) {
+  const [username, setUsername] = useState('');
+  const [password, setPassword] = useState('');
+  const [error, setError] = useState(null);
+
+  function submit(event) {
+    event.preventDefault();
+    if (username === AUTH_USERNAME && password === AUTH_PASSWORD) {
+      try { window.localStorage.setItem(AUTH_STORAGE_KEY, '1'); } catch {}
+      setError(null);
+      onAuthenticated();
+    } else {
+      setError('Invalid credentials.');
+    }
+  }
+
+  return (
+    <div className="login-shell">
+      <form className="login-card" onSubmit={submit}>
+        <div className="login-brand">
+          <div className="brand-mark"><span /><span /><span /></div>
+          <div>
+            <strong>NBot · Port Tariff Agent</strong>
+            <small>Tariff extraction & calculation</small>
+          </div>
+        </div>
+        <h1>Sign in</h1>
+        <p className="muted">Demo PoC — credentials provided by Ihor.</p>
+        <label>
+          <span>Username</span>
+          <input type="text" autoFocus autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
+        </label>
+        <label>
+          <span>Password</span>
+          <input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} />
+        </label>
+        {error && <p className="login-error">{error}</p>}
+        <button type="submit" className="primary">Sign in</button>
+      </form>
+    </div>
+  );
+}
+
+function Root() {
+  const [authed, setAuthed] = useState(() => {
+    try { return window.localStorage.getItem(AUTH_STORAGE_KEY) === '1'; } catch { return false; }
+  });
+  if (!authed) return <LoginPage onAuthenticated={() => setAuthed(true)} />;
+  return <App onLogout={() => {
+    try { window.localStorage.removeItem(AUTH_STORAGE_KEY); } catch {}
+    setAuthed(false);
+  }} />;
+}
+
 createRoot(document.getElementById('root')).render(
   <ErrorBoundary>
-    <App />
+    <Root />
   </ErrorBoundary>,
 );
